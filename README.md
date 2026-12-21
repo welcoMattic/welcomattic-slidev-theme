@@ -45,6 +45,20 @@ themeConfig:
 ---
 ```
 
+Cover slide (first slide, every key optional):
+
+```md
+---
+eyebrow: MY TALK
+logo: /my-event.svg
+logoAlt: My Event
+chips: [OAuth2, OIDC, JWT]
+speaker: Jane Doe
+---
+
+# A title with an <span class="accent">accent</span>
+```
+
 The design system is described in [`THEME.md`](./THEME.md) (in French).
 
 ## License

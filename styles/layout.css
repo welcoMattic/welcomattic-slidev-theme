@@ -356,6 +356,19 @@
     code {
       color: var(--slidev-theme-color);
     }
+
+    /* Title of the dark hero, written in the slide as a plain `# heading`. */
+    h1 {
+      color: #F9F9F9 !important;
+      border-bottom-width: 0 !important;
+      margin-top: 1rem !important;
+      margin-bottom: 1.75rem !important;
+      line-height: 1.1 !important;
+    }
+
+    h1 .accent {
+      color: #44FFD2 !important;
+    }
   }
 }
 
