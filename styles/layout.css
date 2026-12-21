@@ -1,0 +1,639 @@
+:root {
+  /* default theme color */
+  /* can be overrided by uses `themeConfig` option */
+  --slidev-theme-primary: #161c2c;
+
+  /* Custom colors*/
+  --slidev-theme-color: #f3eff5;
+  --slidev-theme-background: #161c2c;
+
+  /* Text sizes */
+  --slidev-theme-font-size: 1.1em;
+  --slidev-theme-default-font-size: var(--slidev-theme-font-size);
+  --slidev-theme-cover-font-size: var(--slidev-theme-font-size);
+  --slidev-theme-section-font-size: var(--slidev-theme-font-size);
+  --slidev-theme-center-font-size: var(--slidev-theme-font-size);
+  --slidev-theme-two-columns-font-size: var(--slidev-theme-font-size);
+  --slidev-theme-aboutme-font-size: var(--slidev-theme-font-size);
+  --slidev-theme-code-font-size: 12px;
+
+  /* Code colors */
+  --slidev-theme-code-background: #f1f5f9;
+  --slidev-theme-code-border: #e2e8f0;
+
+  /* Accent colors */
+  --slidev-theme-accents-rose: #ec4899;
+  --slidev-theme-accents-teal: #14b8a6;
+  --slidev-theme-accents-yellow: #eab308;
+  --slidev-theme-accents-red: #ef4444;
+  --slidev-theme-accents-lightblue: #0ea5e9;
+  --slidev-theme-accents-blue: #3b82f6;
+  --slidev-theme-accents-vulcan: #1e293b;
+
+  /* Header shadow */
+  --slidev-theme-header-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+
+  /*  Default */
+  --slidev-theme-default-headingBg: var(--slidev-theme-accents-yellow);
+  --slidev-theme-default-headingColor: var(--slidev-theme-accents-vulcan);
+  --slidev-theme-default-background: var(--slidev-theme-background);
+
+  /*  Center */
+  --slidev-theme-center-headingBg: var(--slidev-theme-accents-blue);
+  --slidev-theme-center-headingColor: var(--slidev-theme-accents-vulcan);
+  --slidev-theme-center-background: var(--slidev-theme-background);
+
+  /*  Cover */
+  --slidev-theme-cover-headingBg: var(--slidev-theme-accents-teal);
+  --slidev-theme-cover-headingColor: var(--slidev-theme-accents-vulcan);
+  --slidev-theme-cover-background: var(--slidev-theme-background);
+
+  /*  Section */
+  --slidev-theme-section-headingBg: var(--slidev-theme-accents-lightblue);
+  --slidev-theme-section-headingColor: var(--slidev-theme-accents-vulcan);
+  --slidev-theme-section-background: var(--slidev-theme-background);
+
+  /*  About me */
+  --slidev-theme-aboutme-background: var(--slidev-theme-color);
+  --slidev-theme-aboutme-color: var(--slidev-theme-background);
+  --slidev-theme-aboutme-helloBg: var(--slidev-theme-accents-yellow);
+  --slidev-theme-aboutme-helloColor: var(--slidev-theme-background);
+  --slidev-theme-aboutme-nameColor: var(--slidev-theme-accents-red);
+}
+
+/* The unnamed styles */
+#slide-content,
+.bg-main,
+.slidev-layout {
+  background: var(--slidev-theme-background);
+  color: var(--slidev-theme-color);
+}
+
+/*  General layout styles */
+.slidev-layout {
+  font-size: var(--slidev-theme-font-size, 1.1em);
+
+  /* Headings: Sora (display grotesque). Body inherits the sans (Inter).
+     The emoji font is pinned right after so emojis never get re-resolved. */
+  h1, h2, h3, h4, h5 {
+    font-family: "Sora", var(--font-emoji), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Same treatment for body copy: the deck uses emojis in every bullet list. */
+  font-family: var(--slidev-font-sans, "Inter"), var(--font-emoji), ui-sans-serif, system-ui, sans-serif;
+
+  :not(pre) > code {
+    background: var(--slidev-theme-code-background);
+    color: var(--slidev-theme-code-color, var(--slidev-theme-color));
+  }
+
+  blockquote {
+    display: flex;
+    align-items: center;
+    background: var(--slidev-theme-code-background);
+    color: var(--slidev-theme-color);
+    border-color: #f141a8;
+    border-left-width: 3px;
+    font-size: var(--slidev-theme-font-size, 1.1em);
+  }
+
+  h1 {
+    @apply text-4xl font-bold;
+  }
+
+  h2 {
+    @apply text-3xl font-bold;
+  }
+
+  h3 {
+    @apply text-2xl font-semibold;
+  }
+
+  h4 {
+    @apply text-xl font-semibold;
+  }
+
+  h5 {
+    @apply text-base font-semibold;
+  }
+
+  /* Remove native list bullets since we use emojis */
+  ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+
+  li {
+    margin-left: 0;
+    margin-bottom: 0.5em;
+  }
+
+  /* Nested list items with increased indentation */
+  ul ul {
+    padding-left: 1em;
+  }
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: inherit;
+    }
+  }
+
+  li input[type="checkbox"] {
+    @apply mr-2 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500;
+
+    appearance: none;
+    border: 1px solid var(--slidev-theme-accents-blue);
+    height: 1rem;
+    width: 1rem;
+
+    &:checked {
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='currentcolor' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      border-color: transparent;
+      background-color: var(--slidev-theme-accents-blue);
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  }
+
+  .slidev-code code {
+    font-size: var(
+      --slidev-theme-code-font-size,
+      var(--slidev-code-font-size),
+      1em
+    ) !important;
+  }
+}
+
+.slidev-layout.cover,
+.slidev-layout.intro {
+  @apply h-full grid;
+
+  h1 {
+    @apply text-6xl leading-20;
+  }
+
+  h1 + p {
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    margin-top: 1.5em;
+    font-weight: 600;
+  }
+}
+
+.slidev-layout.cover,
+.slidev-layout.section,
+.slidev-layout.intro,
+.slidev-layout.default,
+.slidev-layout.center,
+.slidev-layout.two-columns,
+.slidev-layout.two-cols-header,
+.about-me {
+  h1 {
+    display: inline-block;
+    padding-bottom: 0.15em;
+    position: relative;
+    margin-bottom: 1em;
+    border-bottom: 4px solid;
+    font-weight: 800;
+
+    code {
+      background: transparent !important;
+      font-size: inherit;
+      outline: 0 !important;
+    }
+  }
+}
+
+.slidev-layout.fact {
+  @apply text-center my-auto;
+  h1 {
+    @apply font-700;
+    font-size: 4.6rem;
+    line-height: 1.08;
+  }
+  h1 + p {
+    @apply font-700 text-2xl;
+  }
+}
+.slidev-layout.statement {
+  @apply text-center my-auto;
+
+  h1 {
+    @apply font-700;
+    font-size: 4.6rem;
+    line-height: 1.08;
+  }
+
+  h1 + p {
+    @apply text-2xl line-height-relaxed;
+  }
+}
+.slidev-layout.quote {
+  h1 + p {
+    @apply mt-6 ml-6;
+  }
+}
+
+/*  Default */
+.slidev-layout.default,
+.slidev-layout[layout="default"] {
+  background: var(--slidev-theme-default-background);
+  font-size: var(--slidev-theme-default-font-size);
+  /* Bottom safe-area so content never collides with the footer
+     (page number + conference logo + progress bar). */
+  padding-bottom: 3.6rem;
+
+  h1 {
+    color: var(--slidev-theme-color);
+    align-self: flex-start;
+    position: relative;
+    /* Refreshed title: drop the full-width underline for a short,
+       intentional accent tick under the title start. */
+    border-bottom: none;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  h1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 2.75rem;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--sec, var(--c-accent));
+  }
+
+  /* Consistent subtitle: the paragraph right after the title. */
+  h1 + p {
+    font-size: 1.2rem;
+    color: var(--c-muted);
+    margin-top: -0.25rem;
+    margin-bottom: 1.4rem;
+  }
+
+  /* Larger, airier bullet items to fill sparse slides with presence. */
+  ul > li {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    margin-bottom: 0.95rem;
+  }
+  ul ul > li {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+}
+
+/* Dense list modifier: tighter enumeration for slides with many bullets. */
+.slidev-layout.dense ul > li {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+/*  Bottom safe-area for the other content layouts */
+.slidev-layout.center,
+.slidev-layout.two-columns,
+.slidev-layout.two-cols-header {
+  padding-bottom: 3.6rem;
+}
+
+/*  Cover */
+.slidev-layout.cover {
+  background: var(--slidev-theme-cover-background);
+  font-size: var(--slidev-theme-cover-font-size);
+
+  &::before {
+    background: rgba(255, 255, 255, 0.1);
+    content: " ";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  &.no-background {
+    &::before {
+      display: none;
+    }
+  }
+
+  h1 + p {
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    margin-top: 0.5em;
+    font-weight: 600;
+  }
+
+  > div {
+    z-index: 1;
+
+    h1 {
+      color: var(--slidev-theme-color);
+      padding-bottom: 0.15em;
+      margin: 0 0 1.5em 0;
+      border-bottom-color: var(--slidev-theme-cover-headingBg);
+    }
+
+    p {
+      font-size: 1.5em;
+    }
+
+    h2 {
+      padding-left: 0.5em;
+    }
+
+    code {
+      color: var(--slidev-theme-color);
+    }
+  }
+}
+
+/*  Section */
+.slidev-layout.section {
+  background: var(--slidev-theme-section-background);
+  font-size: var(--slidev-theme-section-font-size);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  height: 100%;
+  line-height: 1;
+  padding: 2.5rem 3.5rem;
+
+  .section-index {
+    font-family: "Sora", sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: 0.22em;
+    color: var(--sec, var(--c-accent));
+    margin-bottom: 0.6rem;
+  }
+
+  h1 {
+    font-size: 5rem;
+    line-height: 1.05;
+    color: var(--slidev-theme-color);
+    margin-left: -0.05em;
+    width: -moz-fit-content;
+    width: fit-content;
+    position: relative;
+    margin-bottom: 0.4em;
+    padding-bottom: 0.25rem;
+    border-bottom: none;
+  }
+
+  h1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 4rem;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--sec, var(--c-accent));
+  }
+
+  p {
+    font-size: 1.35rem;
+    color: var(--c-muted);
+    margin-bottom: 1em;
+    line-height: 1.3;
+  }
+}
+
+/*  Center */
+.slidev-layout.center {
+  background: var(--slidev-theme-center-background);
+  font-size: var(--slidev-theme-center-font-size);
+
+  h1 {
+    width: -moz-fit-content;
+    width: fit-content;
+    color: var(--slidev-theme-color);
+    margin-bottom: 1em;
+    padding-bottom: 0.15em;
+    border-bottom-color: var(--slidev-theme-center-headingBg);
+
+    code {
+      background: transparent !important;
+    }
+  }
+}
+
+/* Two columns */
+.slidev-layout.two-columns {
+  background: var(--slidev-theme-default-background);
+  font-size: var(--slidev-theme-two-columns-font-size);
+
+  h1 {
+    color: var(--slidev-theme-color);
+    border-bottom-color: var(--slidev-theme-default-headingBg);
+  }
+}
+
+/* Two columns with header */
+.slidev-layout.two-cols-header {
+  background: var(--slidev-theme-default-background);
+  font-size: var(--slidev-theme-two-columns-font-size);
+
+  h1 {
+    color: var(--slidev-theme-color);
+    border-bottom-color: var(--slidev-theme-default-headingBg);
+  }
+}
+
+/* About me slide */
+.about-me {
+  background: var(--slidev-theme-aboutme-background);
+  color: var(--slidev-theme-aboutme-color) !important;
+  font-size: var(--slidev-theme-aboutme-font-size);
+
+  h1 {
+    color: var(--slidev-theme-aboutme-color);
+    padding-bottom: 0.15em;
+    font-weight: 800;
+    font-size: 3em;
+    border-bottom-color: var(--slidev-theme-aboutme-helloBg);
+  }
+
+  h2 {
+    color: var(--slidev-theme-aboutme-nameColor);
+    font-size: 2.5em;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+/* =====================================================================
+   Harmonized title system for the big centered layouts.
+   Drop the full-width underline; use a short centered accent tick,
+   colored by the current section (--sec) or the brand accent.
+   ===================================================================== */
+.slidev-layout.statement h1,
+.slidev-layout.fact h1,
+.slidev-layout.center h1 {
+  border-bottom: none;
+  position: relative;
+  padding-bottom: 0.4rem;
+}
+
+.slidev-layout.statement h1::after,
+.slidev-layout.fact h1::after,
+.slidev-layout.center h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 3.5rem;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sec, var(--c-accent));
+}
+
+.slidev-layout.statement h1 + p,
+.slidev-layout.fact h1 + p {
+  color: var(--c-muted);
+}
+
+/* =====================================================================
+   Closing layout: light, echoes the cover (eyebrow + big title + accent).
+   ===================================================================== */
+.slidev-layout.closing {
+  background: var(--slidev-theme-background);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 5rem 4rem;
+}
+.slidev-layout.closing .closing-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--c-muted);
+  margin-bottom: 0.6rem;
+}
+.slidev-layout.closing h1 {
+  font-family: "Sora", sans-serif;
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--c-fg);
+  margin: 0 0 0.6rem;
+}
+.slidev-layout.closing h1 .accent { color: var(--c-accent); }
+.slidev-layout.closing h2 {
+  font-family: "Sora", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--c-muted);
+  margin: 0;
+}
+.slidev-layout.closing .closing-contact {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  font-size: 1.1rem;
+  color: var(--c-fg);
+}
+.slidev-layout.closing .closing-contact img {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: text-bottom;
+  margin-right: 0.4rem;
+}
+
+/* =====================================================================
+   Tables (JW* explainers): accent header rule, airy rows, zebra.
+   ===================================================================== */
+.slidev-layout table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  margin: 0.5rem 0;
+}
+.slidev-layout thead th {
+  text-align: left;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  color: var(--c-fg);
+  padding: 0.7rem 0.9rem;
+  white-space: nowrap;
+  border-bottom: 3px solid var(--sec, var(--c-accent));
+}
+.slidev-layout tbody td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--c-border);
+  vertical-align: top;
+  color: var(--c-fg);
+}
+.slidev-layout tbody tr:nth-child(even) {
+  background: var(--c-surface);
+}
+.slidev-layout tbody td strong {
+  color: var(--sec, var(--c-accent));
+}
+
+/* =====================================================================
+   Slide-level utilities.
+
+   Two closing lines recur across the deck and were, until this pass,
+   expressed seven different ways (h4 + ad-hoc margin, per-slide scoped
+   classes, raw opacity utilities). They are now one vocabulary:
+
+     .slide-punch  the assertion a slide lands on
+     .slide-note   the muted gloss that qualifies what sits above
+
+   Both follow the surrounding alignment (left on `default`). Add
+   `.is-centered` on hero slides whose content is itself centered.
+   ===================================================================== */
+.slide-punch {
+  margin-top: 1.5rem;
+  font-family: "Sora", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--c-fg);
+  text-wrap: balance;
+}
+.slide-punch b,
+.slide-punch strong {
+  color: var(--sec, var(--c-accent));
+}
+
+.slide-note {
+  margin-top: 1rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+.slide-note b,
+.slide-note strong {
+  color: var(--c-fg);
+}
+.slide-note code {
+  font-size: 0.92em;
+}
+
+.slide-punch.is-centered,
+.slide-note.is-centered {
+  text-align: center;
+}

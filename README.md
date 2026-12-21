@@ -1,0 +1,52 @@
+# welcomattic-slidev-theme
+
+A light [Slidev](https://sli.dev/) theme: layouts, components, color palette and fonts.
+
+## Install
+
+```shell
+bun add github:welcoMattic/welcomattic-slidev-theme
+# or: npm install github:welcoMattic/welcomattic-slidev-theme
+```
+
+Requires `@slidev/cli` 52 or later.
+
+## Use
+
+In the headmatter of your `slides.md`:
+
+```yaml
+---
+theme: welcomattic
+---
+```
+
+Layouts: `cover`, `section`, `default`, `center`, `statement`, `fact`, `two-cols`, `about-me`, `closing`.
+
+Components: `Card`, `CardGrid`, `Pillar`, `Logo`, `LogoGrid`, `ServiceGroup`, `Alert`.
+
+Set `class: sec-authz`, `sec-authn`, `sec-rate` or `sec-gw` on a slide to give it a section color.
+
+## Configure
+
+The palette and fonts come with the theme (`slidev.defaults` in [`package.json`](./package.json)).
+Any key can be overridden in the headmatter. The footer branding is per deck, with files from your `public/` folder:
+
+```yaml
+---
+theme: welcomattic
+fonts:
+  sans: Inter
+themeConfig:
+  accents-purple: "#c32186"
+  footer-logo: /my-event.svg       # footer logo, hidden on slide 1
+  footer-logo-alt: My Event
+  progress-walker: /walker.png     # optional image walking along the progress bar
+---
+```
+
+The design system is described in [`THEME.md`](./THEME.md) (in French).
+
+## License
+
+MIT. Based on [The Unnamed](https://github.com/estruyf/slidev-theme-the-unnamed) by Elio Struyf.
