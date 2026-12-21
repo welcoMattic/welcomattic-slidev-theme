@@ -1,49 +1,73 @@
 ---
 theme: ./
----
-
-# Slidev - The Unnamed
-
-Created by [Elio Struyf](https://eliostruyf.com)
-
----
-layout: about-me
-
-helloMsg: Hello!
-name: Elio Struyf
-imageSrc: https://elio.dev/eliostruyf_2024.webp
-position: left
-job: Struyf Consulting 
-line1: "#Stickerpreneur @ pyod.shop"
-line2: "#Maintainer @ Front Matter CMS"
-social1: "@eliostruyf"
-social2: eliostruyf.com
-social3: elio@struyfconsulting.be
----
-
----
+title: welcomattic-slidev-theme
 layout: cover
 ---
 
-# Cover title
+# Theme demo
 
-Subtitle for the cover
+A tour of the layouts and components
 
 ---
 layout: section
+class: sec-authz
 ---
+
+<div class="section-index">01</div>
 
 # Section title
 
-Subtitle for the section
-
 ---
-layout: center
+class: sec-authz
 ---
 
-# Center title
+# Default layout
 
-Subtitle for the center layout
+A subtitle line under the title
+
+- A bullet point that reads on its own
+- Another bullet point, with **bold** text and `inline code`
+
+<div class="slide-punch">The sentence the slide lands on, with a <b>colored</b> word.</div>
+
+---
+class: sec-authn
+---
+
+# Cards
+
+<CardGrid :cols="3">
+  <Card :accent="1" icon="🔑" title="First">Body of the first card.</Card>
+  <Card :accent="4" icon="🛡️" title="Second">Body of the second card.</Card>
+  <Card :accent="7" icon="⏱️" title="Third">Body of the third card.</Card>
+</CardGrid>
+
+---
+class: sec-rate
+---
+
+# Pillars and alerts
+
+<CardGrid :cols="2">
+  <Pillar :accent="2" icon="📐" title="Pillar" tag="TAG" question="A question?" lead="A short lead.">Pillar body.</Pillar>
+  <Pillar :accent="6" icon="🧭" title="Another pillar" tag="TAG" question="Another question?" lead="Another lead.">Pillar body.</Pillar>
+</CardGrid>
+
+<Alert type="info">An informational callout.</Alert>
+
+---
+class: sec-gw
+---
+
+# Code
+
+```ts
+function greet(name: string): string {
+  return `Hello, ${name}`
+}
+```
+
+<div class="slide-note">A discreet note that qualifies what precedes.</div>
 
 ---
 layout: two-cols
@@ -51,163 +75,38 @@ layout: two-cols
 
 # Left
 
-This shows on the left
+Content on the left
 
 ::right::
 
 # Right
 
-This shows on the right
+Content on the right
 
 ---
-
-# Code with Shiki and The unnamed theme
-
-The code highlighting is powered by Shiki and [The unnamed - VS Code theme](https://marketplace.visualstudio.com/items?itemName=eliostruyf.vscode-unnamed-theme)
-
-```ts
-interface User {
-  id: number
-  firstName: string
-  lastName: string
-  role: string
-}
-
-function updateUser(id: number, update: Partial<User>) {
-  const user = getUser(id)
-  const newUser = { ...user, ...update }
-  saveUser(id, newUser)
-}
-```
-
+layout: statement
 ---
 
-# Table 
-
-| Title | Description | Default |
-| --- | --- | --- |
-| `layout` | The layout to use for the slide | `default` |
-| `theme` | The theme to use for the slide | `the-unnamed` |
-| `highlighter` | The highlighter to use for the slide | `shiki` |
-| `background` | The background to use for the slide | `none` |
-
-## Content test underneath
-
-Some content to place here
+# A statement
 
 ---
-
-# Todo 
-
-- [ ] Add a todo list
-- [ ] Add a todo list
-- [x] Add a todo list
-
+layout: fact
 ---
 
-# Heading 1
+# 100%
 
-## Heading 2
-
-### Heading 3
-
-#### Heading 4
-
-##### Heading 5
-
-> **Info**: This is a note
-
----
-
-# What is Slidev?
-
-Slidev is a slides maker and presenter designed for developers, consist of the following features
-
-- 📝 **Text-based** - focus on the content with Markdown, and then style them later
-- 🎨 **Themable** - theme can be shared and used with npm packages
-- 🧑‍💻 **Developer Friendly** - code highlighting, live coding with autocompletion
-- 🤹 **Interactive** - embedding Vue components to enhance your expressions
-- 🎥 **Recording** - built-in recording and camera view
-- 📤 **Portable** - export into PDF, PNGs, or even a hostable SPA
-- 🛠 **Hackable** - anything possible on a webpage
-
-<br>
-<br>
-
-Read more about [Why Slidev?](https://sli.dev/guide/why)
-
-
----
-
-# Navigation
-
-Hover on the bottom-left corner to see the navigation's controls panel
-
-### Keyboard Shortcuts
-
-|     |     |
-| --- | --- |
-| <kbd>space</kbd> / <kbd>tab</kbd> / <kbd>right</kbd> | next animation or slide |
-| <kbd>left</kbd>  / <kbd>shift</kbd><kbd>space</kbd> | previous animation or slide |
-| <kbd>up</kbd> | previous slide |
-| <kbd>down</kbd> | next slide |
-
----
-layout: image-right
-image: 'https://source.unsplash.com/collection/94734566/1920x1080'
----
-
-# Code
-
-Use code snippets and get the highlighting directly!
-
-```ts
-interface User {
-  id: number
-  firstName: string
-  lastName: string
-  role: string
-}
-
-function updateUser(id: number, update: Partial<User>) {
-  const user = getUser(id)
-  const newUser = { ...user, ...update }
-  saveUser(id, newUser)
-}
-```
-
---- 
-
-# Monaco Editor
-
-```ts {monaco}
-interface User {
-  id: number
-  firstName: string
-  lastName: string
-  role: string
-}
-
-function updateUser(id: number, update: Partial<User>) {
-  const user = getUser(id)
-  const newUser = { ...user, ...update }
-  saveUser(id, newUser)
-}
-```
-
---- 
-
-# Monaco Editor
-
-```ts {monaco-run} {autorun:false}
-console.log('Click the play button to run me')
-```
+A fact to remember
 
 ---
 layout: center
-class: "text-center"
 ---
 
-# Learn More
+# Centered title
 
-[Documentations](https://sli.dev) / [GitHub Repo](https://github.com/slidevjs/slidev)
+---
+layout: closing
+---
+
+<div class="closing-eyebrow">THEME DEMO</div>
+
+# <span class="accent">Thank you!</span>

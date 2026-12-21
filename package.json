@@ -83,5 +83,9 @@
     "global-bottom.vue",
     "example.md",
     "THEME.md"
-  ]
+  ],
+  "devDependencies": {
+    "@slidev/cli": "^52.19.0",
+    "vue": "^3.5.18"
+  }
 }
