@@ -501,7 +501,10 @@
 .slidev-layout.center h1 {
   border-bottom: none;
   position: relative;
-  padding-bottom: 0.4rem;
+  /* The tick ::after sits at bottom: 0, so this padding is the only gap
+     between the last title line and the tick. 1rem keeps the tick clear
+     even when the 4.6rem title wraps on two lines. */
+  padding-bottom: 1rem;
 }
 
 .slidev-layout.statement h1::after,

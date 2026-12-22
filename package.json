@@ -21,7 +21,8 @@
   "scripts": {
     "dev": "slidev example.md",
     "build": "slidev build example.md",
-    "export": "slidev export example.md"
+    "export": "slidev export example.md",
+    "test": "node --test tests/"
   },
   "peerDependencies": {
     "@slidev/cli": ">=52.0.0",
