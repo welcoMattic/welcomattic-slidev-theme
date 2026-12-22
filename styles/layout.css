@@ -255,9 +255,12 @@
     align-self: flex-start;
     position: relative;
     /* Refreshed title: drop the full-width underline for a short,
-       intentional accent tick under the title start. */
+       intentional accent tick under the title start. The tick ::after
+       sits at bottom: 0, so this padding is the only gap between the
+       last title line and the tick — keep it generous even when the
+       title wraps. */
     border-bottom: none;
-    padding-bottom: 0.5rem;
+    padding-bottom: 1rem;
     margin-bottom: 1.1rem;
   }
 
@@ -421,7 +424,9 @@
     width: fit-content;
     position: relative;
     margin-bottom: 0.4em;
-    padding-bottom: 0.25rem;
+    /* The tick ::after sits at bottom: 0; this padding is the only gap
+       between the last title line and the tick. */
+    padding-bottom: 1rem;
     border-bottom: none;
   }
 
