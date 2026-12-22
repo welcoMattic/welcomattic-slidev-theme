@@ -2,6 +2,10 @@
 theme: ./
 title: welcomattic-slidev-theme
 layout: cover
+themeConfig:
+  accents:
+    demo-blue: "#235ba8"
+    demo-orange: "#f7941d"
 ---
 
 # Theme demo
@@ -41,6 +45,17 @@ class: sec-authn
   <Card :accent="4" icon="🛡️" title="Second">Body of the second card.</Card>
   <Card :accent="7" icon="⏱️" title="Third">Body of the third card.</Card>
 </CardGrid>
+
+---
+layout: agenda
+cols: 3
+---
+
+# Agenda
+
+<Card accent="demo-blue" icon="🧰" title="Premier chapitre">Accroche du premier chapitre.</Card>
+<Card accent="demo-orange" icon="🧪" title="Deuxième chapitre">Accroche du deuxième chapitre.</Card>
+<Card :accent="4" icon="⚙️" title="Troisième chapitre">Accroche du troisième chapitre, avec l'accent par index.</Card>
 
 ---
 class: sec-rate
