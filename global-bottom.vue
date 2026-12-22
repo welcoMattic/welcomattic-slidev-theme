@@ -1,9 +1,29 @@
 <script setup>
+  import { computed, onMounted } from "vue";
+  import { useSlideContext } from "@slidev/client";
   import ProgressBar from "./components/ProgressBar.vue";
   import { resolveAssetUrl } from "./utils/layoutHelper";
+  import { buildAccentCss } from "./utils/accents";
 
   // Branding is per deck: these keys are read from `themeConfig` in the headmatter.
   // Vite only rewrites static src attributes, a bound one needs the base URL by hand.
+  const { $slidev } = useSlideContext();
+
+  // Custom accents declared under `themeConfig.accents` become :root vars
+  // (--a-<name> / --a-<name>-rgb), so <Card accent="brand-blue"> works with
+  // no per-deck CSS. Injected once into <head>, updated if the deck re-renders.
+  const accentCss = computed(() => buildAccentCss($slidev.themeConfigs?.accents ?? {}));
+
+  onMounted(() => {
+    if (!accentCss.value) return;
+    let el = document.head.querySelector("style[data-welcomattic-accents]");
+    if (!el) {
+      el = document.createElement("style");
+      el.setAttribute("data-welcomattic-accents", "");
+      document.head.appendChild(el);
+    }
+    el.textContent = accentCss.value;
+  });
 </script>
 <template>
   <footer

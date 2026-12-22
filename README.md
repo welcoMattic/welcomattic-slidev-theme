@@ -21,7 +21,7 @@ theme: welcomattic
 ---
 ```
 
-Layouts: `cover`, `section`, `default`, `center`, `statement`, `fact`, `two-cols`, `about-me`, `closing`.
+Layouts: `cover`, `section`, `default`, `agenda`, `center`, `statement`, `fact`, `two-cols`, `about-me`, `closing`.
 
 Components: `Card`, `CardGrid`, `Pillar`, `Logo`, `LogoGrid`, `ServiceGroup`, `Alert`.
 
@@ -42,7 +42,24 @@ themeConfig:
   footer-logo: /my-event.svg       # footer logo, hidden on slide 1
   footer-logo-alt: My Event
   progress-walker: /walker.png     # optional image walking along the progress bar
+  accents:                         # custom accents, usable as <Card accent="brand-blue">
+    brand-blue: "#235ba8"
+    brand-orange: "#f7941d"
 ---
+```
+
+Agenda slide (a preconfigured card grid, `cols` optional, defaults to 3):
+
+```md
+---
+layout: agenda
+cols: 3
+---
+
+# Agenda
+
+<Card accent="brand-blue" icon="🧰" title="First chapter">Hook.</Card>
+<Card :accent="2" icon="🧪" title="Second chapter">Hook.</Card>
 ```
 
 Cover slide (first slide, every key optional):

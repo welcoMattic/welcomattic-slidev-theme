@@ -48,6 +48,10 @@ Sans classe (intro, conclusion) : `--sec` retombe sur `--c-accent` (magenta).
 - `statement` / `fact` / `center` : gros titre centré + tick.
 - `default` : titre + tick + sous-titre + contenu (puces agrandies), zone de
   sécurité basse pour ne pas heurter le footer.
+- `agenda` : titre + tick comme `default`, puis grille de `<Card>` préconfigurée
+  (`cols` en frontmatter, 3 par défaut ; cartes de hauteur équilibrée par rangée).
+  Les accents nommés viennent de `themeConfig.accents` :
+  `accents: { brand-blue: "#235ba8" }` -> `<Card accent="brand-blue">`.
 - `closing` : clair, écho de la cover (eyebrow + gros titre + contacts).
 - `about-me` : présentation orateur (photo + infos).
 

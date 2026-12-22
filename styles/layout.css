@@ -240,9 +240,10 @@
   }
 }
 
-/*  Default */
+/*  Default (agenda shares the title tick, subtitle and bottom safe-area) */
 .slidev-layout.default,
-.slidev-layout[layout="default"] {
+.slidev-layout[layout="default"],
+.slidev-layout.agenda {
   background: var(--slidev-theme-default-background);
   font-size: var(--slidev-theme-default-font-size);
   /* Bottom safe-area so content never collides with the footer
@@ -296,6 +297,23 @@
   font-size: 1.15rem;
   line-height: 1.35;
   margin-bottom: 0.5rem;
+}
+
+/*  Agenda: preconfigured card grid under the title.
+    The slide content (h1, optional intro <p>, then the <Card> children) is
+    laid out as a grid: title and intro span every column, cards auto-place
+    below and stretch to equal height per row so short text does not float
+    in an oversized frame. Column count comes from the `cols` frontmatter. */
+.slidev-layout.agenda .agenda-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--agenda-cols, 3), minmax(0, 1fr));
+  gap: var(--sp-6);
+  align-content: start;
+}
+
+.slidev-layout.agenda .agenda-grid > h1,
+.slidev-layout.agenda .agenda-grid > p {
+  grid-column: 1 / -1;
 }
 
 /*  Bottom safe-area for the other content layouts */
